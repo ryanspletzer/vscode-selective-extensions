@@ -120,6 +120,11 @@ jobs:
           if [ "$IS_PRERELEASE" = "true" ]; then
             OVSX_ARGS="--pre-release"
           fi
+          # ovsx is not in the lockfile, so npx resolves it fresh. .npmrc
+          # holds the dependency cool-down; fail if this npm is too old to
+          # read it (min-release-age needs npm 11.10 or later).
+          npm --version
+          test "$(npm config get min-release-age)" = "3"
           npx ovsx publish "$VSIX_FILE" --pat "$OVSX_PAT" $OVSX_ARGS
 
       - name: Create GitHub Release
