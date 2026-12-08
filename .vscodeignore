@@ -21,6 +21,8 @@ CONTRIBUTING.md
 images/README.md
 *.vsix
 bun.lock
+bunfig.toml
+.npmrc
 **/*.test.ts
 **/*.test.js
 **/*.map

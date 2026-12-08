@@ -1,0 +1,4 @@
+# Dependency cool-down: skip releases younger than three days (in seconds).
+# CI runners have no user-level Bun config, so the repo carries it.
+[install]
+minimumReleaseAge = 259200
