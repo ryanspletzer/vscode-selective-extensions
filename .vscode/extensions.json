@@ -13,6 +13,7 @@
     "redhat.vscode-yaml",
     "vscode-icons-team.vscode-icons",
     "ms-vscode.vscode-js-profile-flame",
-    "anthropic.claude-code"
+    "anthropic.claude-code",
+    "ms-vscode-remote.remote-containers"
   ]
 }
