@@ -64,7 +64,7 @@ bun run package      # Create .vsix package
 | `docs/`                 | Brainstorms, plans, solutions, publishing   |
 | `SECURITY.md`           | Security policy (private vuln reporting)    |
 | `.github/workflows/`    | CI (`ci.yml`) and CodeQL (`codeql.yml`)     |
-| `.github/dependabot.yml`| Dependabot config (npm + GitHub Actions)    |
+| `.github/dependabot.yml`| Dependabot config (Bun + GitHub Actions)    |
 | `esbuild.mjs`           | esbuild bundler config                      |
 | `eslint.config.mjs`     | ESLint flat config                          |
 | `.vscodeignore`         | Files excluded from .vsix package           |
@@ -125,7 +125,7 @@ GitHub Actions workflows in `.github/workflows/`:
 - **`release.yml`** — publishes to VS Code Marketplace and Open VSX
   on `v*` tag push, creates GitHub Release with `.vsix` asset
 
-Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm and
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for Bun and
 GitHub Actions dependency updates.
 
 Security policy (`SECURITY.md`) directs reporters to GitHub private
