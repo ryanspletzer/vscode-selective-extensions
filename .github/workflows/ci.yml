@@ -123,3 +123,26 @@ jobs:
         with:
           name: selective-extensions-vsix
           path: "*.vsix"
+
+  summary:
+    name: CI Summary
+    # The only check from this workflow that the protect-main ruleset
+    # requires, so jobs can be added or renamed without touching the ruleset.
+    runs-on: ubuntu-latest
+    needs: [markdown, workflows, spelling, secrets, build]
+    if: always()
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *)
+                echo "A required job ended with: $result"
+                exit 1
+                ;;
+            esac
+          done
+          echo "All required jobs passed."
