@@ -119,7 +119,8 @@ and [Semantic Versioning](https://semver.org/).
 
 GitHub Actions workflows in `.github/workflows/`:
 
-- **`ci.yml`** — runs on push and PR: install, lint, compile, bundle, test
+- **`ci.yml`** — runs on push and PR: install, lint, compile, bundle, test,
+  plus markdownlint, actionlint, zizmor, typos, and a betterleaks history scan
 - **`codeql.yml`** — CodeQL static analysis for JavaScript/TypeScript
   (push, PR, weekly schedule)
 - **`release.yml`** — publishes to VS Code Marketplace and Open VSX
@@ -127,6 +128,16 @@ GitHub Actions workflows in `.github/workflows/`:
 
 Dependabot (`.github/dependabot.yml`) opens weekly PRs for Bun and
 GitHub Actions dependency updates.
+
+The same checks run locally:
+
+```bash
+uvx --exclude-newer "3 days" zizmor@1.33.1 .github/   # workflow audit (.github/zizmor.yml)
+uvx --exclude-newer "3 days" typos@1.53.0             # spelling (.typos.toml)
+uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
+actionlint
+npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+```
 
 Security policy (`SECURITY.md`) directs reporters to GitHub private
 vulnerability reporting.
