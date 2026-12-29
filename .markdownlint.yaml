@@ -7,5 +7,9 @@ no-hard-tabs: true
 
 no-trailing-spaces: true
 
+# Keep a Changelog repeats "Added", "Changed", and "Fixed" under each release.
+no-duplicate-heading:
+  siblings_only: true
+
 single-title:
   front_matter_title: ""
