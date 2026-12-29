@@ -39,6 +39,18 @@ suite("config.isValidExtensionId", () => {
     assert.strictEqual(isValidExtensionId("-v"), false);
   });
 
+  test("rejects IDs that start with a hyphen, which the CLI would read as an option", () => {
+    assert.strictEqual(isValidExtensionId("-x.y"), false);
+    assert.strictEqual(isValidExtensionId("--disable-extension.foo"), false);
+    assert.strictEqual(isValidExtensionId("--user-data-dir.x"), false);
+    assert.strictEqual(isValidExtensionId("_pub.ext"), false);
+  });
+
+  test("accepts a hyphen after the first character", () => {
+    assert.strictEqual(isValidExtensionId("a-b.c-d"), true);
+    assert.strictEqual(isValidExtensionId("1pub.ext"), true);
+  });
+
   test("rejects IDs with spaces", () => {
     assert.strictEqual(isValidExtensionId("pub. ext"), false);
     assert.strictEqual(isValidExtensionId("pub .ext"), false);
