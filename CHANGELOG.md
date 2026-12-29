@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Harden extension ID validation and reduce information leakage
+- Reject extension IDs that start with a hyphen,
+  which the `code` CLI would read as an option
 
 ## [0.0.1] - 2026-02-26
 

@@ -5,7 +5,9 @@ import type { Logger } from "./logger";
 
 export type CascadeSource = "user" | "workspace" | "selective-extensions.json";
 
-const EXTENSION_ID_PATTERN = /^[\w-]+\.[\w.-]+$/;
+// The publisher starts with a letter or digit: IDs are passed to the CLI as
+// arguments, and one that starts with a hyphen would be read as an option.
+const EXTENSION_ID_PATTERN = /^[A-Za-z0-9][\w-]*\.[\w.-]+$/;
 
 export function isValidExtensionId(id: string): boolean {
   return EXTENSION_ID_PATTERN.test(id);
