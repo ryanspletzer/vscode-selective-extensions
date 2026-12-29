@@ -23,7 +23,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+          if ! grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' <<<"$VERSION"; then
             echo "::error::Tag '$GITHUB_REF_NAME' is not valid semver (expected vX.Y.Z)"
             exit 1
           fi
@@ -48,6 +48,9 @@ jobs:
           persist-credentials: false
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          # No cache in a workflow that publishes: a poisoned entry would ship.
+          no-cache: true
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -76,6 +79,9 @@ jobs:
           persist-credentials: false
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          # No cache in a workflow that publishes: a poisoned entry would ship.
+          no-cache: true
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -94,8 +100,9 @@ jobs:
           if [ "$IS_PRERELEASE" = "true" ]; then
             VSCE_ARGS="$VSCE_ARGS --pre-release"
           fi
+          # shellcheck disable=SC2086 # the arguments are meant to split
           npx @vscode/vsce package $VSCE_ARGS
-          VSIX_FILE=$(ls *.vsix)
+          VSIX_FILE=$(ls -- *.vsix)
           echo "vsix_file=$VSIX_FILE" >> "$GITHUB_OUTPUT"
 
       - name: Publish to VS Code Marketplace
@@ -108,6 +115,7 @@ jobs:
           if [ "$IS_PRERELEASE" = "true" ]; then
             VSCE_ARGS="$VSCE_ARGS --pre-release"
           fi
+          # shellcheck disable=SC2086 # the arguments are meant to split
           npx @vscode/vsce publish --packagePath "$VSIX_FILE" $VSCE_ARGS
 
       - name: Publish to Open VSX
@@ -127,7 +135,7 @@ jobs:
           test "$(npm config get min-release-age)" = "3"
           npx ovsx publish "$VSIX_FILE" --pat "$OVSX_PAT" $OVSX_ARGS
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release # zizmor: ignore[superfluous-actions] keeping release behaviour as is
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: ${{ steps.package.outputs.vsix_file }}
