@@ -1,0 +1,42 @@
+name: Dependency submission
+
+# GitHub's dependency graph reads package.json but not bun.lock, so on its
+# own it only sees direct dependencies. This submits the resolved tree, so
+# Dependabot alerts cover transitive packages too.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - bun.lock
+      - package.json
+      - scripts/submit-dependencies.ts
+      - .github/workflows/dependency-submission.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-submission
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    name: Submit bun.lock
+    runs-on: ubuntu-latest
+    permissions:
+      # The dependency submission API needs write access to contents.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      # The script has no dependencies, so nothing is installed first.
+      - name: Submit the resolved packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun run scripts/submit-dependencies.ts --apply

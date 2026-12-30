@@ -97,7 +97,8 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile",
     "test": "node ./out/test/runTest.js",
-    "lint": "eslint src/",
+    "lint": "eslint src/ scripts/",
+    "check:scripts": "tsc -p scripts && bun test scripts/",
     "package": "npm run bundle && npx @vscode/vsce package --no-dependencies"
   },
   "devDependencies": {

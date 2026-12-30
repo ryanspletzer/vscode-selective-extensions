@@ -23,6 +23,7 @@ bun run bundle       # esbuild production bundle
 bun run watch        # Watch mode for development
 bun run test         # Run Mocha tests
 bun run lint         # ESLint
+bun run check:scripts  # Type-check and test scripts/
 bun run package      # Create .vsix package
 ```
 
@@ -64,6 +65,7 @@ bun run package      # Create .vsix package
 | `docs/`                 | Brainstorms, plans, solutions, publishing   |
 | `SECURITY.md`           | Security policy (private vuln reporting)    |
 | `.github/workflows/`    | CI (`ci.yml`) and CodeQL (`codeql.yml`)     |
+| `scripts/`              | Repo tooling run by workflows, with tests   |
 | `.github/dependabot.yml`| Dependabot config (Bun + GitHub Actions)    |
 | `esbuild.mjs`           | esbuild bundler config                      |
 | `eslint.config.mjs`     | ESLint flat config                          |
@@ -126,6 +128,11 @@ GitHub Actions workflows in `.github/workflows/`:
 - **`release.yml`** — publishes to VS Code Marketplace and Open VSX
   on `v*` tag push, creates GitHub Release with `.vsix` asset
 
+- **`dependency-submission.yml`** — on pushes to `main` that change `bun.lock`,
+  submits the resolved packages to GitHub's dependency graph
+  (`scripts/submit-dependencies.ts`), so Dependabot alerts cover transitive packages;
+  GitHub itself reads `package.json` but not `bun.lock`
+
 Dependabot (`.github/dependabot.yml`) opens weekly PRs for Bun and
 GitHub Actions dependency updates.
 
@@ -154,6 +161,7 @@ Skip a row only if the change genuinely does not apply
 - [ ] `bun run compile` succeeds (no TypeScript errors)
 - [ ] `bun run bundle` succeeds (esbuild produces output)
 - [ ] `bun run test` passes (all Mocha suites green)
+- [ ] `bun run check:scripts` passes if `scripts/` changed
 
 ### Tests
 
