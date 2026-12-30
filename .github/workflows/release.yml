@@ -38,6 +38,18 @@ jobs:
           echo "Version: $VERSION"
           echo "Pre-release: $(( MINOR % 2 == 1 ? 1 : 0 ))"
 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the changelog has a section for this version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! grep -qF "## [$version]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+
   ci:
     needs: validate
     runs-on: ubuntu-latest
