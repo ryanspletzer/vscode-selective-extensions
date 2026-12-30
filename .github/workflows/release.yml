@@ -153,3 +153,13 @@ jobs:
           files: ${{ steps.package.outputs.vsix_file }}
           generate_release_notes: true
           prerelease: ${{ needs.validate.outputs.is_prerelease == 'true' }}
+          # Immutable releases lock a release's assets when it is published,
+          # and the action publishes a pre-release before uploading to it.
+          # Create a draft here; the next step publishes it with the .vsix on.
+          draft: true
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false
