@@ -143,7 +143,7 @@ uvx --exclude-newer "3 days" zizmor@1.33.1 .github/   # workflow audit (.github/
 uvx --exclude-newer "3 days" typos@1.53.0             # spelling (.typos.toml)
 uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
 actionlint
-npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+npx --yes markdownlint-cli2@0.25.0 "**/*.md" "#node_modules"
 ```
 
 Security policy (`SECURITY.md`) directs reporters to GitHub private
